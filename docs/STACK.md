@@ -12,7 +12,7 @@
 | Kover | Line coverage of the library; the gate reads its XML report. |
 | Semgrep CE + OSV-Scanner | The factory's own rules; OSV advisories over the locked library dependencies and the whole lockfile. |
 | gitleaks | Secret scanning locally and in CI. |
-| GitHub Actions + Dependabot | Thin CI wrapper over the local gates; weekly dependency updates. |
+| GitHub Actions | Thin CI wrapper over the local gates. |
 
 ## Discarded
 
