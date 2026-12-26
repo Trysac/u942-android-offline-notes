@@ -10,12 +10,24 @@ Note-taking apps on phones must keep working without a network and later sync wi
 - **Per-field Last-Writer-Wins (LWW) Merge**: Each field (`title`, `body`, `deleted`) is an independent LWW register ordered by `(timestamp, deviceId)`. Concurrent edits to `title` on one device and `body` on another both survive. Deletion (`deleted = true`) is a permanent tombstone.
 - **`SyncEngine`**: Pushes outbox operations in batches of 100, removes operations only after the server acknowledges their `opId`, and pulls paginated remote changes through the same merge function.
 
+## Scope and integration
+
+This is the logic core: a JVM library, not an Android app, with no Android dependency. In an app, implement
+`LocalStore` over your database and `RemoteApi` over your HTTP client, and run `SyncEngine` from your background worker.
+It has not been tested on a device.
+
 ## Installation
 
-Add the library dependency to your `build.gradle.kts`:
+The artifact is not on Maven Central yet. Clone the repository next to your project and include its build:
 
 ```kotlin
-implementation("io.github.trysac:android-offline-notes:1.0.0")
+// settings.gradle.kts
+includeBuild("../u942-android-offline-notes")
+
+// build.gradle.kts
+dependencies {
+    implementation("io.github.trysac:android-offline-notes:0.1.0")
+}
 ```
 
 ## Usage
